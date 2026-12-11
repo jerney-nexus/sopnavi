@@ -1,0 +1,5 @@
+name: sopnavi/site
+label: SOPNavi
+dependencies:
+  - typo3/fluid-styled-content
+  - typo3/felogin

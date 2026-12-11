@@ -1,0 +1,21 @@
+{
+  "description": "OneNote notebook section hierarchy; article contents are not included.",
+  "topics": [
+    { "title": "Home", "slug": "home", "children": [] },
+    { "title": "Allgemeine SOP", "slug": "allgemeine-sop", "children": [] },
+    { "title": "Kurz SOP", "slug": "kurz-sop", "children": [] },
+    { "title": "News", "slug": "news", "children": [] },
+    { "title": "Weisungen", "slug": "weisungen", "children": [] },
+    {
+      "title": "Hintergrundinformationen",
+      "slug": "hintergrundinformationen",
+      "children": [
+        { "title": "Regionalanästhesie", "slug": "regionalanaesthesie", "children": [] },
+        { "title": "Medikamente", "slug": "medikamente", "children": [] },
+        { "title": "Geräte", "slug": "geraete", "children": [] }
+      ]
+    },
+    { "title": "Patientenmanagement", "slug": "patientenmanagement", "children": [] },
+    { "title": "Administration", "slug": "administration", "children": [] }
+  ]
+}

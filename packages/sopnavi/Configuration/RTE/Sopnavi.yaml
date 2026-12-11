@@ -1,0 +1,15 @@
+imports:
+  - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Default.yaml' }
+
+processing:
+  HTMLparser_db:
+    denyTags: ''
+
+editor:
+  config:
+    htmlSupport:
+      allow:
+        - { name: img, attributes: [src, alt, width, height] }
+        - { name: span, styles: [color, background-color, font-size, font-family] }
+        - { name: td, styles: [background-color, text-align] }
+        - { name: u }

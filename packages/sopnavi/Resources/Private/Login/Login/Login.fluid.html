@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<section class="login-layout">
+    <div class="intro"><f:cObject typoscriptObjectPath="lib.sopnavi.introduction"/></div>
+    <div class="login-card">
+        <span class="badge">Interner Zugang</span><h2>Anmelden</h2>
+        <f:cObject typoscriptObjectPath="lib.sopnavi.loginInstruction"/>
+        <f:flashMessages/>
+        <f:if condition="{messageKey} == 'error'"><p class="notice" role="alert">Anmeldung fehlgeschlagen. Bitte prüfen Sie Benutzername und Passwort.</p></f:if>
+        <f:if condition="{messageKey} == 'logout'"><p role="status">Sie wurden abgemeldet.</p></f:if>
+        <f:form target="_top" fieldNamePrefix="" action="login" requestToken="{requestToken}" spellcheck="false">
+            <label for="username">Benutzername</label><f:form.textfield name="user" required="true" autocomplete="username" id="username"/>
+            <label for="password">Passwort</label><f:form.password name="pass" required="true" autocomplete="current-password" id="password"/>
+            <f:form.hidden name="logintype" value="login"/>
+            <f:form.submit name="submit" value="Anmelden"/>
+        </f:form>
+        <div class="help-text"><f:cObject typoscriptObjectPath="lib.sopnavi.loginHelp"/></div>
+    </div>
+</section>
+</html>

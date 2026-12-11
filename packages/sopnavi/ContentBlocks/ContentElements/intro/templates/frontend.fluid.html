@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div id="c{data.uid}" class="editorial-intro">
+    <f:if condition="{data.rawRecord.header_layout} != 100">
+        <h1>{data.header}<f:if condition="{data.subheader}"><br><span>{data.subheader}</span></f:if></h1>
+    </f:if>
+    <f:format.html>{data.bodytext}</f:format.html>
+</div>
+</html>

@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:sopnavi="http://typo3.org/ns/Sopnavi/Site/ViewHelpers" data-namespace-typo3-fluid="true">
+<section class="account-card">
+    <f:cObject typoscriptObjectPath="lib.sopnavi.accountIntro"/>
+    <h1>Ihr Konto</h1>
+    <p>Angemeldet als <strong>{user.username}</strong>.</p>
+    <dl class="account-details">
+        <f:if condition="{user.title} != ''"><dt>Titel</dt><dd>{user.title}</dd></f:if>
+        <f:if condition="{user.name} != ''"><dt>Name</dt><dd>{user.name}</dd></f:if>
+        <f:if condition="{user.first_name} != ''"><dt>Vorname</dt><dd>{user.first_name}</dd></f:if>
+        <f:if condition="{user.middle_name} != ''"><dt>Zweiter Vorname</dt><dd>{user.middle_name}</dd></f:if>
+        <f:if condition="{user.last_name} != ''"><dt>Nachname</dt><dd>{user.last_name}</dd></f:if>
+        <f:if condition="{user.email} != ''"><dt>E-Mail</dt><dd>{user.email}</dd></f:if>
+        <f:if condition="{user.telephone} != ''"><dt>Telefon</dt><dd>{user.telephone}</dd></f:if>
+        <f:if condition="{user.fax} != ''"><dt>Fax</dt><dd>{user.fax}</dd></f:if>
+        <f:if condition="{user.company} != ''"><dt>Organisation</dt><dd>{user.company}</dd></f:if>
+        <f:if condition="{user.address} != ''"><dt>Adresse</dt><dd class="account-address">{user.address}</dd></f:if>
+        <f:if condition="{user.zip} != ''"><dt>Postleitzahl</dt><dd>{user.zip}</dd></f:if>
+        <f:if condition="{user.city} != ''"><dt>Ort</dt><dd>{user.city}</dd></f:if>
+        <f:if condition="{user.country} != ''"><dt>Land</dt><dd>{user.country}</dd></f:if>
+        <f:if condition="{user.www} != ''"><dt>Webseite</dt><dd>{user.www}</dd></f:if>
+    </dl>
+    <f:for each="{sopnavi:profileImages(userId: user.uid)}" as="image">
+        <img class="account-image" src="{f:uri.page(additionalParams: {sopnaviProfileImage: image.uid})}" alt="Profilbild (PNG, JPEG, GIF, WebP oder AVIF)"/>
+    </f:for>
+    <p><a href="/">Zur Dokumentenbibliothek</a></p>
+    <f:form action="login" target="_top" fieldNamePrefix=""><f:form.hidden name="logintype" value="logout"/><f:form.submit name="submit" value="Abmelden"/></f:form>
+</section>
+</html>

@@ -1,0 +1,6 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{data.header} || {data.bodytext}"><aside id="c{data.uid}" class="publication-note">
+    <f:if condition="{data.header} && {data.rawRecord.header_layout} != 100"><strong>{data.header}</strong></f:if>
+    <f:format.html>{data.bodytext}</f:format.html>
+</aside></f:if>
+</html>

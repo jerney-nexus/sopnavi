@@ -1,0 +1,30 @@
+# Replace with the URL for this environment before using the site.
+base: 'https://example.invalid/'
+rootPageId: 1
+dependencies:
+  - sopnavi/site
+websiteTitle: SOPNavi
+languages:
+  - title: 'Deutsch (Schweiz)'
+    enabled: true
+    languageId: 0
+    base: /
+    locale: de_CH.UTF-8
+    navigationTitle: Deutsch
+    flag: ch
+routeEnhancers:
+  SopnaviDocuments:
+    type: Extbase
+    extension: Sopnavi
+    plugin: Library
+    routes:
+      - routePath: '/{document-title}'
+        _controller: 'Document::show'
+        _arguments:
+          document-title: document
+    defaultController: 'Document::index'
+    aspects:
+      document-title:
+        type: PersistedAliasMapper
+        tableName: tx_sopnavi_domain_model_document
+        routeFieldName: slug

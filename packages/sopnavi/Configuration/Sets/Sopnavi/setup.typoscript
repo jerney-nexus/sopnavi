@@ -1,0 +1,66 @@
+config {
+    no_cache = 1
+    absRefPrefix = auto
+    spamProtectEmailAddresses = 2
+    pageTitleProviders.sopnavi {
+        provider = Sopnavi\Site\PageTitle\DocumentTitleProvider
+        before = seo, record
+    }
+}
+
+lib.sopnavi {
+    introduction < styles.content.get
+    introduction.select.where = {#colPos}=10
+    notice < styles.content.get
+    notice {
+        select.where = {#colPos}=20
+        slide = -1
+    }
+    loginInstruction < styles.content.get
+    loginInstruction.select.where = {#colPos}=30
+    loginHelp < styles.content.get
+    loginHelp.select.where = {#colPos}=31
+    accountIntro < styles.content.get
+    accountIntro.select.where = {#colPos}=32
+    sharedHeader < styles.content.get
+    sharedHeader.select {
+        pidInList.data = site:sopnavi.loginPageId
+        where = {#colPos}=90
+    }
+    sharedFooter < .sharedHeader
+    sharedFooter.select.where = {#colPos}=91
+}
+
+page = PAGE
+page {
+    includeCSS.site = EXT:sopnavi/Resources/Public/Css/site.css
+    includeJS.theme = EXT:sopnavi/Resources/Public/JavaScript/theme.js
+    includeJSFooter.navigation = EXT:sopnavi/Resources/Public/JavaScript/navigation.js
+    meta.viewport = width=device-width, initial-scale=1
+    meta.robots = noindex, nofollow, noarchive
+    10 = PAGEVIEW
+    10 {
+        paths.10 = EXT:sopnavi/Resources/Private/PageView/
+        variables.mainContent < styles.content.get
+        variables.sharedHeader < lib.sopnavi.sharedHeader
+        variables.sharedFooter < lib.sopnavi.sharedFooter
+        dataProcessing.10 = Sopnavi\Site\DataProcessing\NavigationProcessor
+    }
+}
+
+plugin.tx_sopnavi_library.view {
+    templateRootPaths.10 = EXT:sopnavi/Resources/Private/Templates/
+    layoutRootPaths.10 = EXT:sopnavi/Resources/Private/Layouts/
+}
+
+plugin.tx_felogin_login {
+    view.templateRootPaths.20 = EXT:sopnavi/Resources/Private/Login/
+    settings {
+        pages = {$sopnavi.accountsPid}
+        showForgotPassword = 0
+        showPermaLogin = 0
+        redirectMode = login, logout
+        redirectPageLogin = 1
+        redirectPageLogout = {$sopnavi.loginPid}
+    }
+}

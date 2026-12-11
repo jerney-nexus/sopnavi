@@ -1,0 +1,16 @@
+name: sopnavi/intro
+typeName: sopnavi_intro
+title: SOPNavi Einleitung
+description: Titel, hervorgehobene zweite Titelzeile und Beschreibung einer Seite.
+group: default
+fields:
+  - identifier: header
+    useExistingField: true
+    label: Titel
+  - identifier: subheader
+    useExistingField: true
+    label: Hervorgehobene Titelzeile
+  - identifier: bodytext
+    useExistingField: true
+    label: Beschreibung
+    enableRichtext: true

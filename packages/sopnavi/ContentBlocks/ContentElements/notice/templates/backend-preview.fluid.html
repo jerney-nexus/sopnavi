@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Preview"/>
+<f:section name="Header"/>
+<f:section name="Content">
+<div class="sopnavi-notice-preview border-start ps-3">
+    <f:if condition="{data.rawRecord.header_layout} != 100"><strong>{data.header}</strong></f:if>
+    <p>{data.bodytext -> f:format.stripTags() -> f:format.crop(maxCharacters: 240)}</p>
+</div>
+</f:section>
+<f:section name="Footer"/>
+</html>

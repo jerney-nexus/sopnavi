@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="!{isLibrary}"><f:render partial="Breadcrumbs" arguments="{breadcrumbs: breadcrumbs}"/></f:if>
+<section class="intro">
+    <f:cObject typoscriptObjectPath="lib.sopnavi.introduction"/>
+</section>
+<f:if condition="{sections}">
+    <section class="section-browser" aria-labelledby="topics-title">
+        <h2 id="topics-title">Themen in diesem Bereich</h2>
+        <ul><f:for each="{sections}" as="section"><li><a href="{section.url}">{section.title}</a></li></f:for></ul>
+    </section>
+</f:if>
+<section class="library" aria-labelledby="library-title">
+    <div class="section-heading"><h2 id="library-title">Dokumentenbibliothek</h2><span class="badge">Intern</span></div>
+    <form method="get" action="{f:uri.page()}" class="search-form" role="search">
+        <div class="search-field"><label for="q">Dokumente und Anhänge durchsuchen</label><input id="q" type="search" name="q" value="{query}" maxlength="200" placeholder="Suchbegriff eingeben …"></div>
+        <div><label for="category">Themenbereich</label><select name="category" id="category"><option value="">Alle Themenbereiche</option><f:for each="{categories}" as="label" key="value"><f:if condition="{category} == {value}"><f:then><option value="{value}" selected>{label}</option></f:then><f:else><option value="{value}">{label}</option></f:else></f:if></f:for></select></div>
+        <button type="submit">Suchen</button>
+    </form>
+    <f:if condition="{incomplete}"><p class="notice" role="alert">Einige Anhänge konnten nicht durchsucht werden. Die Suche ist unvollständig. Bitte die Redaktion informieren.</p></f:if>
+    <p class="result-count" role="status">{count} Dokumente<f:if condition="{query}"> für «{query}»</f:if><f:if condition="{count} > 50"> · Erste 50 Ergebnisse. Bitte die Suche eingrenzen.</f:if></p>
+    <f:if condition="{documents}">
+        <f:then>
+            <div class="document-grid">
+                <f:for each="{documents}" as="document">
+                    <article class="document-card">
+                        <div class="card-meta"><span class="badge">{types.{document.documentType}}</span><span>{categories.{document.category}}</span></div>
+                        <h3><f:link.action action="show" pageUid="{f:if(condition: document.navigationPage, then: document.navigationPage, else: 1)}" arguments="{document: document.uid}">{document.title}</f:link.action></h3>
+                        <p>{document.summary}</p>
+                        <span class="card-link" aria-hidden="true">Dokument öffnen →</span>
+                    </article>
+                </f:for>
+            </div>
+        </f:then>
+        <f:else><div class="empty-state"><span class="empty-symbol" aria-hidden="true">≡</span><h3>Noch keine passenden Dokumente</h3><p>Hier erscheinen ausschliesslich freigegebene Inhalte.<br>Versuchen Sie einen anderen Suchbegriff oder Themenbereich.</p></div></f:else>
+    </f:if>
+</section>
+<f:cObject typoscriptObjectPath="lib.sopnavi.notice"/>
+</html>

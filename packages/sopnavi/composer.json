@@ -1,0 +1,28 @@
+{
+  "name": "jerney-nexus/sopnavi",
+  "description": "SOPNavi - Geschuetzte SOPs und Leitlinien mit redaktioneller Freigabe",
+  "type": "typo3-cms-extension",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "^8.2",
+    "ext-dom": "*",
+    "ext-mbstring": "*",
+    "ext-zip": "*",
+    "friendsoftypo3/content-blocks": "^2.4",
+    "symfony/process": "^7.2 || ^8.0",
+    "typo3/cms-core": "^14.3",
+    "typo3/cms-extbase": "^14.3",
+    "typo3/cms-felogin": "^14.3",
+    "typo3/cms-workspaces": "^14.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Sopnavi\\Site\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "sopnavi"
+    }
+  }
+}

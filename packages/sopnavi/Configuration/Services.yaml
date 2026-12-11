@@ -1,0 +1,45 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Sopnavi\Site\:
+    resource: '../Classes/*'
+    exclude: '../Classes/Domain/Model/*'
+  Sopnavi\Site\Backend\AttachmentStatus:
+    public: true
+  Sopnavi\Site\Backend\DocumentAttribution:
+    public: true
+    tags:
+      - name: event.listener
+        identifier: sopnavi/document-attribution
+        method: onRecordPublished
+  Sopnavi\Site\Backend\ReviewSubmissionHook:
+    public: true
+    tags:
+      - name: event.listener
+        identifier: sopnavi/review-publication
+        method: onRecordPublished
+  Sopnavi\Site\Backend\WorkspaceActions:
+    tags:
+      - name: event.listener
+        identifier: sopnavi/workspace-actions
+      - name: event.listener
+        identifier: sopnavi/workspace-unavailable-actions
+        method: hideUnavailableActions
+  Sopnavi\Site\DataProcessing\NavigationProcessor:
+    public: true
+  Sopnavi\Site\PageTitle\DocumentTitleProvider:
+    public: true
+  Sopnavi\Site\Command\ConfigureCommand:
+    tags:
+      - name: console.command
+        schedulable: false
+  Sopnavi\Site\Command\NavigationCommand:
+    tags:
+      - name: console.command
+        schedulable: false
+  Sopnavi\Site\Command\PageContentCommand:
+    tags:
+      - name: console.command
+        schedulable: false

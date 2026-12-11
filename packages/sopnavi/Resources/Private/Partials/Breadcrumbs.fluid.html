@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<nav class="breadcrumbs" aria-label="Brotkrumennavigation">
+    <ol>
+        <f:for each="{breadcrumbs}" as="crumb" iteration="iterator">
+            <li>
+                <f:if condition="{iterator.isLast} && !{currentTitle}">
+                    <f:then><span aria-current="page">{crumb.title}</span></f:then>
+                    <f:else><a href="{crumb.url}">{crumb.title}</a></f:else>
+                </f:if>
+            </li>
+        </f:for>
+        <f:if condition="{currentTitle}"><li><span aria-current="page">{currentTitle}</span></li></f:if>
+    </ol>
+</nav>
+</html>

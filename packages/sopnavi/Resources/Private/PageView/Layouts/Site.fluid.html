@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <div class="brand-group">
+            <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SOP<span class="brand-light">Navi</span></span></a>
+            <div class="brand-tagline"><f:format.raw>{sharedHeader}</f:format.raw></div>
+        </div>
+        <div class="header-controls">
+            <nav aria-label="Kontonavigation">
+                <a href="/">Bibliothek</a>
+                <a href="/anmelden">Konto</a>
+            </nav>
+            <div class="theme-control" hidden>
+                <label for="theme">Darstellung</label>
+                <select id="theme">
+                    <option value="system">System</option>
+                    <option value="light">Hell</option>
+                    <option value="dark">Dunkel</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <p class="theme-message" role="status" hidden></p>
+    <f:if condition="{mainNavigation}">
+        <nav class="topic-navigation shell" aria-label="Hauptnavigation">
+            <details class="navigation-disclosure" open>
+                <summary class="mobile-menu-toggle">Menü</summary>
+                <ul class="navigation-root"><f:render partial="Navigation" arguments="{items: mainNavigation}"/></ul>
+            </details>
+        </nav>
+    </f:if>
+</header>
+<main id="main" class="shell" tabindex="-1">
+    <f:render section="Main"/>
+</main>
+<footer class="shell site-footer"><strong>SOPNavi</strong><div class="footer-content"><f:format.raw>{sharedFooter}</f:format.raw></div><span lang="en">This website is made with <a href="https://typo3.org" target="_blank" rel="noopener noreferrer">TYPO3</a>.</span></footer>
+</html>

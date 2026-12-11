@@ -1,0 +1,13 @@
+name: sopnavi/notice
+typeName: sopnavi_notice
+title: SOPNavi Redaktioneller Hinweis
+description: Redaktioneller Hinweis mit Titel und formatiertem Text.
+group: default
+fields:
+  - identifier: header
+    useExistingField: true
+    label: Titel des Hinweises
+  - identifier: bodytext
+    useExistingField: true
+    label: Hinweistext
+    enableRichtext: true

@@ -1,0 +1,66 @@
+mod.web_layout.BackendLayouts {
+    SopnaviSection {
+        title = SOPNavi Bereich
+        config.backend_layout {
+            colCount = 1
+            rowCount = 3
+            rows {
+                1.columns.1 {
+                    name = Einleitung (Slogan, Titel und Beschreibung)
+                    colPos = 10
+                }
+                2.columns.1 {
+                    name = Dokumentenbibliothek
+                    colPos = 0
+                }
+                3.columns.1 {
+                    name = Redaktioneller Hinweis (leer: von Startseite)
+                    colPos = 20
+                }
+            }
+        }
+    }
+    SopnaviLibrary < .SopnaviSection
+    SopnaviLibrary {
+        title = SOPNavi Startseite
+    }
+    SopnaviLogin < .SopnaviSection
+    SopnaviLogin {
+        title = SOPNavi Anmeldung
+        config.backend_layout {
+            rowCount = 7
+            rows {
+                2.columns.1.name = Anmeldeformular
+                3.columns.1 {
+                    name = Einleitung beim Anmeldeformular
+                    colPos = 30
+                }
+                4.columns.1 {
+                    name = Hilfe zu Zugang und Passwort
+                    colPos = 31
+                }
+                5.columns.1 {
+                    name = Slogan nach der Anmeldung
+                    colPos = 32
+                }
+                6.columns.1 {
+                    name = Globale Kopfzeile (auf allen Seiten sichtbar)
+                    colPos = 90
+                }
+                7.columns.1 {
+                    name = Globale Fusszeile (auf allen Seiten sichtbar)
+                    colPos = 91
+                }
+            }
+        }
+    }
+}
+
+TCEMAIN.preview.tx_sopnavi_domain_model_document {
+    previewPageId = 1
+    fieldToParameterMap.uid = tx_sopnavi_library[document]
+    additionalGetParameters {
+        tx_sopnavi_library[action] = show
+        tx_sopnavi_library[controller] = Document
+    }
+}

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:render partial="Breadcrumbs" arguments="{breadcrumbs: breadcrumbs, currentTitle: document.title}"/>
+<f:link.page pageUid="{f:if(condition: document.navigationPage, then: document.navigationPage, else: 1)}" class="back-link">← Zur Übersicht</f:link.page>
+<article class="document-detail">
+    <div class="card-meta"><span class="badge">{types.{document.documentType}}</span><span>{categories.{document.category}}</span></div>
+    <h1>{document.title}</h1>
+    <p class="lead">{document.summary}</p>
+    <p class="result-count">Stand dieser Fassung: <f:format.date format="d.m.Y">{document.tstamp}</f:format.date></p>
+    <p class="result-count">Zuletzt bearbeitet: <f:if condition="{document.lastEditor}"><f:then>{document.lastEditor}</f:then><f:else>Nicht bekannt</f:else></f:if><br>
+    Zuletzt geprüft: <f:if condition="{document.lastReviewer}"><f:then>{document.lastReviewer}</f:then><f:else>Nicht bekannt</f:else></f:if></p>
+    <div class="prose"><f:format.html>{bodytext}</f:format.html></div>
+    <f:if condition="{document.attachments}">
+        <section class="attachments" aria-labelledby="attachments-title">
+            <h2 id="attachments-title">Anhänge</h2>
+            <ul><f:for each="{document.attachments}" as="attachment"><li><f:link.action action="download" arguments="{document: document.uid, attachment: attachment.uid}">{attachment.originalResource.name} herunterladen</f:link.action></li></f:for></ul>
+        </section>
+    </f:if>
+</article>
+</html>

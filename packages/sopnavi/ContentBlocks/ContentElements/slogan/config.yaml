@@ -1,0 +1,9 @@
+name: sopnavi/slogan
+typeName: sopnavi_slogan
+title: SOPNavi Slogan
+description: Kurzer Leitsatz vor einer Einleitung oder auf der Kontoseite.
+group: default
+fields:
+  - identifier: header
+    useExistingField: true
+    label: Slogan
