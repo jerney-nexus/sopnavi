@@ -16,6 +16,7 @@
     },
     "require": {
         "jerney-nexus/sopnavi": "dev-main",
+        "nitsan/ns-t3ab": "^1.0",
         "nitsan/ns-t3af": "^2.0",
         "typo3/cms-backend": "^14.3",
         "typo3/cms-belog": "^14.3",
